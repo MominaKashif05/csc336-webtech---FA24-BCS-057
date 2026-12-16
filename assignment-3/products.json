@@ -1,0 +1,50 @@
+[
+    {
+        "id": 1,
+        "name": "Disney Marvel Doctor Doom Mask Charm",
+        "price": 75.00,
+        "image": "doom_mask.jpg"
+    },
+    {
+        "id": 2,
+        "name": "Disney Marvel Loki Helmet Charm",
+        "price": 75.00,
+        "image": "loki_helmet.jpg"
+    },
+    {
+        "id": 3,
+        "name": "Marvel Hanging Spider-Man Dangle Charm",
+        "price": 80.00,
+        "image": "spiderman_dangle.jpg"
+    },
+    {
+        "id": 4,
+        "name": "Marvel Iron Man Helmet Charm",
+        "price": 75.00,
+        "image": "ironman_helmet.jpg"
+    },
+    {
+        "id": 5,
+        "name": "Marvel The Avengers Infinity Stones Ring",
+        "price": 100.00,
+        "image": "infinity_stones_ring.jpg"
+    },
+    {
+        "id": 6,
+        "name": "Marvel Iron Man Arc Reactor Dangle Charm",
+        "price": 85.00,
+        "image": "arc_reactor.jpg"
+    },
+    {
+        "id": 7,
+        "name": "Pandora Moments Marvel The Avengers Logo Clasp Snake Chain Bracelet",
+        "price": 95.00,
+        "image": "avengers_bracelet.jpg"
+    },
+    {
+        "id": 8,
+        "name": "Marvel Scarlet Witch Ring",
+        "price": 90.00,
+        "image": "scarlet_witch_ring.jpg"
+    }
+]
