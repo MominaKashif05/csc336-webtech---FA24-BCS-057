@@ -1,0 +1,161 @@
+<%- include('partials/header', { title: 'Pandora Clone | Jewelry & Charms', isHome: true, q: q }) %>
+
+    <!-- Main Banner Section -->
+    <section class="main-banner dark-hero d-flex align-items-end pb-5">
+        <video autoplay loop muted playsinline class="banner-video">
+            <source src="/pandora_landing.mp4" type="video/mp4">
+        </video>
+        <div class="container-fluid px-5 position-relative z-1 mb-5">
+            <div class="banner-content text-white">
+                <p class="small fw-semibold mb-2">Engravable charms</p>
+                <h1 class="display-4 fw-bold mb-4">FROM YOUR HEART<br>TO THEIRS</h1>
+                <a href="#shop" class="btn btn-dark-brown rounded-0 px-4 py-3 text-uppercase fw-bold small">Shop Holiday Gifts</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Double Points Promo Section -->
+    <section class="container-fluid my-5 px-0">
+        <div class="row g-0 align-items-center">
+            <div class="col-md-6 bg-pink-light">
+                <img src="/double_charms.png" class="img-fluid w-100" alt="Double Points Bracelets">
+            </div>
+            <div class="col-md-6 px-5 py-5 text-center text-md-start">
+                <div class="max-w-400 mx-auto mx-md-0 ms-md-5">
+                    <span class="badge bg-pink text-dark rounded-0 mb-3 fw-normal py-2 px-3">Limited Time Only</span>
+                    <h2 class="display-6 fw-bold mb-3">DOUBLE POINTS ON<br>CHARMS</h2>
+                    <p class="small text-muted mb-4">Not a My Pandora Member? Sign Up or Log In now! Terms &amp; Conditions apply.</p>
+                    <a href="#shop" class="text-dark text-decoration-underline fw-semibold text-uppercase small">Shop Charms</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Grid Section -->
+    <section id="shop" class="container py-5 my-4">
+        <h3 class="text-center mb-4 fw-bold text-uppercase fs-4">Marvel x Pandora</h3>
+
+        <!-- Search, Filter, and Sort Form -->
+        <form action="/#shop" method="GET" class="row g-3 align-items-end bg-light p-4 mb-4 border">
+            <div class="col-md-4">
+                <label for="q" class="form-label small text-uppercase fw-semibold">Search Products</label>
+                <input type="text" id="q" name="q" value="<%= q %>" placeholder="Search by product name..." class="form-control rounded-0">
+            </div>
+            <div class="col-md-3">
+                <label for="category" class="form-label small text-uppercase fw-semibold">Category</label>
+                <select id="category" name="category" class="form-select rounded-0">
+                    <option value="">All Categories</option>
+                    <% categories.forEach(function(cat) { %>
+                        <option value="<%= cat %>" <%= category === cat ? 'selected' : '' %>><%= cat %></option>
+                    <% }); %>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label for="sort" class="form-label small text-uppercase fw-semibold">Sort By</label>
+                <select id="sort" name="sort" class="form-select rounded-0">
+                    <option value="newest" <%= sort === 'newest' ? 'selected' : '' %>>Newest</option>
+                    <option value="price_asc" <%= sort === 'price_asc' ? 'selected' : '' %>>Price: Low to High</option>
+                    <option value="price_desc" <%= sort === 'price_desc' ? 'selected' : '' %>>Price: High to Low</option>
+                </select>
+            </div>
+            <div class="col-md-2 d-flex gap-2">
+                <button type="submit" class="btn btn-dark rounded-0 w-100 text-uppercase small fw-bold">Apply</button>
+                <a href="/#shop" class="btn btn-outline-dark rounded-0 text-uppercase small fw-bold">Reset</a>
+            </div>
+        </form>
+
+        <!-- Result Count -->
+        <p class="small text-muted mb-4">Showing <%= products.length %> of <%= totalMatched %> products</p>
+
+        <% if (totalInDb === 0) { %>
+            <div class="text-center py-5 border bg-light">
+                <p class="fs-5 fw-semibold mb-0">No products available</p>
+            </div>
+        <% } else if (totalMatched === 0) { %>
+            <div class="text-center py-5 border bg-light">
+                <p class="fs-5 fw-semibold mb-2">No products match your search</p>
+                <a href="/#shop" class="btn btn-outline-dark rounded-0 text-uppercase small fw-bold mt-2">Clear Filters</a>
+            </div>
+        <% } else { %>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-2 row-cols-lg-4 g-4">
+                <% products.forEach(function(product) { %>
+                    <div class="col">
+                        <div class="card h-100 border-0 product-card">
+                            <div class="card-img-wrapper position-relative">
+                                <% if (product.stock === 0) { %>
+                                    <span class="badge bg-danger rounded-0 position-absolute top-0 start-0 m-3 text-uppercase">Out of stock</span>
+                                <% } else if (product.stock < lowStockLimit) { %>
+                                    <span class="badge bg-warning text-dark rounded-0 position-absolute top-0 start-0 m-3 text-uppercase">Low stock</span>
+                                <% } %>
+                                <i class="fa-regular fa-heart position-absolute top-0 end-0 m-3 text-secondary fs-5"></i>
+                                <a href="/products/<%= product._id %>">
+                                    <img src="<%= product.image || '/doom_mask.jpg' %>" class="card-img-top rounded-0" alt="<%= product.name %>">
+                                </a>
+                            </div>
+                            <div class="card-body d-flex flex-column">
+                                <span class="text-uppercase text-muted small mb-1"><%= product.category %></span>
+                                <a href="/products/<%= product._id %>" class="text-decoration-none text-dark">
+                                    <h6 class="card-title"><%= product.name %></h6>
+                                </a>
+                                <p class="card-text fw-semibold">$<%= Number(product.price).toFixed(2) %></p>
+                                <a href="/products/<%= product._id %>" class="btn btn-outline-dark rounded-0 w-100 py-2 text-uppercase small fw-bold mt-auto">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+
+            <!-- Pagination -->
+            <%
+                const buildPageUrl = (pageNum) => {
+                    const params = new URLSearchParams();
+                    if (q) params.set('q', q);
+                    if (category) params.set('category', category);
+                    if (sort) params.set('sort', sort);
+                    params.set('page', pageNum);
+                    return '/?' + params.toString() + '#shop';
+                };
+            %>
+            <nav aria-label="Product pagination" class="mt-5">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item <%= currentPage <= 1 ? 'disabled' : '' %>">
+                        <a class="page-link text-dark rounded-0" href="<%= buildPageUrl(currentPage - 1) %>">Previous</a>
+                    </li>
+                    <% for (let p = 1; p <= totalPages; p++) { %>
+                        <li class="page-item <%= p === currentPage ? 'active' : '' %>">
+                            <a class="page-link rounded-0 <%= p === currentPage ? 'bg-dark border-dark text-white' : 'text-dark' %>" href="<%= buildPageUrl(p) %>"><%= p %></a>
+                        </li>
+                    <% } %>
+                    <li class="page-item <%= currentPage >= totalPages ? 'disabled' : '' %>">
+                        <a class="page-link text-dark rounded-0" href="<%= buildPageUrl(currentPage + 1) %>">Next</a>
+                    </li>
+                </ul>
+            </nav>
+        <% } %>
+    </section>
+
+    <!-- Feature Icons -->
+    <div class="container-fluid border-top border-bottom py-5 mt-5 bg-white">
+        <div class="container">
+            <div class="row text-center text-md-start text-lg-center gy-4">
+                <div class="col-6 col-lg-3">
+                    <i class="fa-solid fa-rotate-left fs-3 mb-3 text-secondary"></i>
+                    <p class="fw-semibold small mb-0">Extended Holiday Returns</p>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <i class="fa-solid fa-truck-fast fs-3 mb-3 text-secondary"></i>
+                    <p class="fw-semibold small mb-0">Free shipping on orders $80+</p>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <i class="fa-solid fa-gift fs-3 mb-3 text-secondary"></i>
+                    <p class="fw-semibold small mb-0">Gift packaging available</p>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <i class="fa-solid fa-shield-halved fs-3 mb-3 text-secondary"></i>
+                    <p class="fw-semibold small mb-0">Complimentary 1-year warranty</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<%- include('partials/footer') %>

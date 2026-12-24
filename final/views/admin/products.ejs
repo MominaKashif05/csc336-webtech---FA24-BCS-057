@@ -1,0 +1,69 @@
+<%- include('../partials/header', { title: 'Manage Products | Pandora Admin', isHome: false }) %>
+
+    <main class="container py-5">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+            <div>
+                <p class="text-uppercase small text-muted mb-1">Admin Panel</p>
+                <h1 class="h3 fw-bold text-uppercase mb-0">Products Management</h1>
+            </div>
+            <div class="d-flex gap-2">
+                <a href="/admin/products/new" class="btn btn-dark rounded-0 text-uppercase small fw-bold px-4 py-2">Add New Product</a>
+                <% if (isAdmin) { %>
+                    <form action="/admin/logout" method="POST" class="d-inline">
+                        <button type="submit" class="btn btn-outline-dark rounded-0 text-uppercase small fw-bold px-4 py-2">Logout</button>
+                    </form>
+                <% } %>
+            </div>
+        </div>
+
+        <% if (successMessages && successMessages.length > 0) { %>
+            <% successMessages.forEach(function(msg) { %>
+                <div class="alert alert-success rounded-0 small"><%= msg %></div>
+            <% }); %>
+        <% } %>
+
+        <% if (errorMessages && errorMessages.length > 0) { %>
+            <% errorMessages.forEach(function(msg) { %>
+                <div class="alert alert-danger rounded-0 small"><%= msg %></div>
+            <% }); %>
+        <% } %>
+
+        <% if (products.length === 0) { %>
+            <div class="border bg-light p-5 text-center">
+                <p class="mb-3 fw-semibold">No products available</p>
+                <a href="/admin/products/new" class="btn btn-dark rounded-0 text-uppercase small fw-bold">Create First Product</a>
+            </div>
+        <% } else { %>
+            <div class="table-responsive border bg-white">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light text-uppercase small">
+                        <tr>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% products.forEach(function(p) { %>
+                            <tr>
+                                <td class="fw-semibold"><%= p.name %></td>
+                                <td><%= p.category %></td>
+                                <td>$<%= Number(p.price).toFixed(2) %></td>
+                                <td><%= p.stock %></td>
+                                <td class="text-end">
+                                    <a href="/admin/products/<%= p._id %>/edit" class="btn btn-sm btn-outline-dark rounded-0 text-uppercase me-1">Edit</a>
+                                    <form action="/admin/products/<%= p._id %>/delete" method="POST" class="d-inline">
+                                        <button type="submit" class="btn btn-sm btn-danger rounded-0 text-uppercase">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+        <% } %>
+    </main>
+
+<%- include('../partials/footer') %>

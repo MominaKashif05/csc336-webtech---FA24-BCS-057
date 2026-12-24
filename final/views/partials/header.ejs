@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- CSC336 Lab Final | Momina Kashif (FA24-BCS-057) -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= typeof title !== 'undefined' ? title : 'Pandora Clone | Jewelry & Charms' %></title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <!-- Header & Navbar -->
+    <header class="<%= (typeof isHome !== 'undefined' && isHome) ? 'fixed-top bg-transparent transition-header' : 'sticky-top bg-black' %>" id="mainHeader">
+        <nav class="navbar navbar-expand-lg navbar-dark py-3 flex-column align-items-stretch">
+
+            <!-- TIER 1: Logo, Search, and Icons -->
+            <div class="container-fluid px-4 d-flex justify-content-between align-items-center w-100">
+                <div class="d-flex nav-flex-side">
+                    <a class="navbar-brand m-0" href="/">
+                        <img src="/pandora_logo.png" alt="Pandora Logo" class="nav-logo">
+                    </a>
+                </div>
+
+                <div class="d-none d-lg-flex justify-content-center nav-flex-side">
+                    <form action="/" method="GET" class="search-bar border-bottom pb-1 d-flex align-items-center search-container">
+                        <i class="fa-solid fa-magnifying-glass text-white me-2 small"></i>
+                        <input type="text" name="q" placeholder="Search" value="<%= typeof q !== 'undefined' ? q : '' %>" class="bg-transparent border-0 text-white shadow-none w-100 search-input">
+                    </form>
+                </div>
+
+                <div class="d-flex justify-content-end align-items-center gap-4 nav-flex-side">
+                    <a href="/#shop" class="text-white d-lg-none"><i class="fa-solid fa-magnifying-glass"></i></a>
+                    <a href="/" class="text-white d-none d-lg-block" title="Shop"><i class="fa-regular fa-heart fs-5"></i></a>
+                    <a href="/admin/products" class="text-white text-decoration-none small text-uppercase fw-semibold" title="Admin Panel">
+                        <i class="fa-regular fa-user fs-5 me-1"></i>Admin
+                    </a>
+                    <a href="/#shop" class="text-white"><i class="fa-solid fa-bag-shopping fs-5"></i></a>
+                    <button class="navbar-toggler border-0 text-white p-0 ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- TIER 2: Navigation Links -->
+            <div class="container-fluid px-4 mt-2">
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav text-capitalize small fw-semibold w-100 justify-content-center gap-4">
+                        <li class="nav-item"><a class="nav-link text-white px-0" href="/">All Products</a></li>
+                        <li class="nav-item"><a class="nav-link text-white px-0" href="/?category=Charms#shop">Charms</a></li>
+                        <li class="nav-item"><a class="nav-link text-white px-0" href="/?category=Bracelets#shop">Bracelets</a></li>
+                        <li class="nav-item"><a class="nav-link text-white px-0" href="/?category=Rings#shop">Rings</a></li>
+                        <li class="nav-item"><a class="nav-link text-white px-0" href="/?category=Necklaces#shop">Necklaces</a></li>
+                        <li class="nav-item"><a class="nav-link text-white px-0" href="/#shop">Marvel Collection</a></li>
+                        <li class="nav-item"><a class="nav-link text-white px-0" href="/admin/products">Admin Panel</a></li>
+                    </ul>
+                </div>
+            </div>
+
+        </nav>
+    </header>
